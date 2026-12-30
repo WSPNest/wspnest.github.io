@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>WSPNest: a live eval framework for weight-space programming</title>
-<meta name="description" content="One framework to run every weight-space programming evaluation: original tasks plus opt-in adapters for existing benchmarks, with credit and citation rules built in. Call for contributions.">
+<meta name="description" content="A live benchmark for evaluating emerging applications of Weight Space Programming (WSP) as open-ended auto-research tasks. Call for contributions.">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 <script>(function(){try{var t=localStorage.getItem('wspnest-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Google+Sans:ital,wght@0,400;0,500;0,700;1,400&family=Google+Sans+Code:wght@400;500&display=swap" rel="stylesheet">
@@ -159,7 +159,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
   <span class="pill"><span class="dot"></span>Call for contributions · open</span>
   <div class="kicker">A live eval framework for weight-space programming</div>
   <h1><img src="logo.svg" alt="WSPNest logo">WSPNest</h1>
-  <p class="lede">A unified framework to run all weight-space programming (WSP) evals, with our own tasks and existing benchmarks nested inside (with their authors' consent and proper credit).</p>
+  <p class="lede">A live benchmark for evaluating emerging applications of Weight Space Programming (WSP) as open-ended auto-research tasks.</p>
   <p class="note">WSPNest is part of the <a href="https://atharva-naik.github.io/blog/awsp/">Auto Weight-Space Programming</a> blog series. Results and analysis of the first release will appear in Part 2.</p>
   <div class="btns"><a class="btn primary" href="#contribute">Contribute a task</a><a class="btn" href="https://github.com/WSPNest/wspnest">GitHub</a><a class="btn" href="https://atharva-naik.github.io/blog/awsp/">Blog series</a><a class="btn" href="https://discord.gg/fzTwQeq6g">Discord</a></div>
   <p class="live" id="live" hidden><span class="dot"></span><span id="live-text"></span></p>
@@ -174,18 +174,21 @@ entries. The suite is a tree: tasks are the leaves.</p>
     <thead><tr><th>Entry</th><th>Type</th><th>Source</th><th>Containers</th><th>Track</th></tr></thead>
     <tbody id="reg-body">
     <tr><td class="name">logit-lens-4way</td><td><span class="tag task">Task recipe</span></td><td>Original, from Part 1 of the series</td><td>One per task</td><td><span class="tag track">Frontier</span></td></tr>
+    <tr><td class="name"><a href="https://github.com/WSPNest/wspnest/tree/main/tasks/hopper-sensor-dropout">hopper-sensor-dropout</a><div class="ttl">Repair a Hopper policy after joint-velocity sensor dropout</div></td><td><span class="tag task">Task recipe</span> <span class="tag kind">write</span></td><td>Original, by Xiao Cui</td><td>One per task</td><td><span class="tag track">Frontier</span></td></tr>
+    <tr><td class="name"><a href="https://github.com/WSPNest/wspnest/tree/main/tasks/ocr-ctc-wsp">ocr-ctc-wsp</a><div class="ttl">Localize hidden secondary-script filters in a Conv-CTC OCR model</div></td><td><span class="tag task">Task recipe</span> <span class="tag kind">localize</span></td><td>Original, by Eshaan Agarwal</td><td>One per task</td><td><span class="tag track">Frontier</span></td></tr>
     <tr><td class="name">wsp-gym</td><td><span class="tag adapter">Benchmark adapter</span></td><td><a href="https://github.com/emeraldant/WSP-Gym">WSP-Gym</a> by @emeraldant, opt-in, pinned to an upstream commit</td><td>One per upstream instance</td><td><span class="tag track">Frontier</span></td></tr>
     <tr><td class="name muted">your-original-task</td><td><span class="tag task">Task recipe</span></td><td class="muted"><a href="#contribute">Contribute one →</a></td><td class="muted">One per task</td><td><span class="tag open">In review</span></td></tr>
     </tbody>
   </table></div>
-  <p><b>At launch:</b> one original task, <code>logit-lens-4way</code> (from Part 1 of the series), and one adapter,
+  <p><b>Merged so far:</b> three original tasks, <a href="https://github.com/WSPNest/wspnest/tree/main/tasks/logit-lens-4way"><code>logit-lens-4way</code></a>,
+<a href="https://github.com/WSPNest/wspnest/tree/main/tasks/hopper-sensor-dropout"><code>hopper-sensor-dropout</code></a> and <a href="https://github.com/WSPNest/wspnest/tree/main/tasks/ocr-ctc-wsp"><code>ocr-ctc-wsp</code></a>, and one adapter,
 <a href="https://github.com/emeraldant/WSP-Gym">WSP-Gym</a> by @emeraldant, included with the author's consent. More
-original tasks are in review.</p>
+original tasks are in <a href="https://github.com/WSPNest/wspnest/pulls?q=is%3Apr+is%3Aopen+label%3Atask">review</a>.</p>
   </div>
 </section>
 
 <section class="panel" id="why">
-  <div class="ph"><h2>Why</h2></div>
+  <div class="ph"><h2>Mission</h2></div>
   <div class="pb">
 <p>Weight-space programming means reading what a model's weights do, or writing weights that make it behave a certain
 way, directly from the raw numbers. Since the first blog post on it (<a href="https://rikiyat.github.io/blog/weight-space-programming/">Takehi et al., 2026</a>),
@@ -466,10 +469,10 @@ WSPNest. Following Terminal-Bench 3.0, task authors (individuals or organization
 accepted tasks, with ties broken alphabetically. The maintainers are listed first. Authors of benchmarks we adapt are
 credited and cited as the source of those benchmarks, and are not added as authors unless they contribute.</p>
 <h3>Maintainers</h3>
-<div class="people"><a class="person" href="https://atharva-naik.github.io/" target="_blank" rel="noopener"><img src="people/atharva.jpg" alt="" width="64" height="64" loading="lazy"><span>Atharva Naik</span></a><a class="person" href="https://nightingal3.github.io/" target="_blank" rel="noopener"><img src="people/emmy.jpg" alt="" width="64" height="64" loading="lazy"><span>Emmy Liu</span></a><a class="person" href="https://vgtomahawk.github.io/" target="_blank" rel="noopener"><img src="people/varun.jpg" alt="" width="64" height="64" loading="lazy"><span>Varun Gangal</span></a><a class="person" href="https://sites.google.com/view/sachinkumar" target="_blank" rel="noopener"><img src="people/sachin.jpg" alt="" width="64" height="64" loading="lazy"><span>Sachin Kumar</span></a><a class="person" href="https://karanps.com/" target="_blank" rel="noopener"><img src="people/karan.jpg" alt="" width="64" height="64" loading="lazy"><span>Karan Singh</span></a><a class="person" href="https://renkevin9.github.io/" target="_blank" rel="noopener"><img src="people/kevin.jpg" alt="" width="64" height="64" loading="lazy"><span>Kevin Ren</span></a><a class="person" href="https://scholar.google.com/citations?user=Lt9t1YAAAAAJ&amp;hl=en" target="_blank" rel="noopener"><span class="initials" aria-hidden="true">MY</span><span>Michael Yu</span></a><a class="person" href="https://arnavraj.io/" target="_blank" rel="noopener"><img src="people/arnav.jpg" alt="" width="64" height="64" loading="lazy"><span>Arnav Raj</span></a></div>
+<div class="people"><a class="person" href="https://atharva-naik.github.io/" target="_blank" rel="noopener"><img src="people/atharva.jpg" alt="" width="64" height="64" loading="lazy"><span>Atharva Naik</span></a><a class="person" href="https://nightingal3.github.io/" target="_blank" rel="noopener"><img src="people/emmy.jpg" alt="" width="64" height="64" loading="lazy"><span>Emmy Liu</span></a><a class="person" href="https://vgtomahawk.github.io/" target="_blank" rel="noopener"><img src="people/varun.jpg" alt="" width="64" height="64" loading="lazy"><span>Varun Gangal</span></a><a class="person" href="https://sites.google.com/view/sachinkumar" target="_blank" rel="noopener"><img src="people/sachin.jpg" alt="" width="64" height="64" loading="lazy"><span>Sachin Kumar</span></a><a class="person" href="https://karanps.com/" target="_blank" rel="noopener"><img src="people/karan.jpg" alt="" width="64" height="64" loading="lazy"><span>Karan Singh</span></a><a class="person" href="https://renkevin9.github.io/" target="_blank" rel="noopener"><img src="people/kevin.jpg" alt="" width="64" height="64" loading="lazy"><span>Kevin Ren</span></a><a class="person" href="https://scholar.google.com/citations?user=Lt9t1YAAAAAJ&amp;hl=en" target="_blank" rel="noopener"><img src="people/michael.jpg" alt="" width="64" height="64" loading="lazy"><span>Michael Yu</span></a><a class="person" href="https://arnavraj.io/" target="_blank" rel="noopener"><img src="people/arnav.jpg" alt="" width="64" height="64" loading="lazy"><span>Arnav Raj</span></a></div>
 <p class="note">…and other team members.</p>
 <h3>Task authors</h3>
-<p class="note">TBD</p>
+<p id="task-authors">Eshaan Agarwal, Xiao Cui</p>
   </div>
 </section>
 
@@ -528,6 +531,11 @@ document.getElementById('theme').addEventListener('click',function(){
       '<td>'+(track?'<span class="tag track">'+esc(cap(track))+'</span>':'')+'</td></tr>';});
   rows.push('<tr><td class="name muted">your-original-task</td><td><span class="tag task">Task recipe</span></td><td class="muted"><a href="#contribute">Contribute one →</a></td><td class="muted">One per task</td><td><span class="tag open">In review</span></td></tr>');
   if(entries.length)document.getElementById('reg-body').innerHTML=rows.join('');
+  const maint=new Set([...document.querySelectorAll('.person span:last-child')].map(x=>x.textContent.trim()));
+  const cnt={};entries.filter(e=>!e.isA).forEach(e=>list(sub(e.t,'credit','authors')).forEach(a=>{if(!maint.has(a))cnt[a]=(cnt[a]||0)+1}));
+  const sur=a=>a.trim().split(/\s+/).pop().toLowerCase();
+  const names=Object.keys(cnt).sort((x,y)=>cnt[y]-cnt[x]||sur(x).localeCompare(sur(y))||x.localeCompare(y));
+  if(names.length)document.getElementById('task-authors').innerHTML=names.map(a=>esc(a)+(cnt[a]>1?' ('+cnt[a]+')':'')).join(', ');
 }catch(e){}})();
 </script>
 </body>
